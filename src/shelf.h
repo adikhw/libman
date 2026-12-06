@@ -11,5 +11,7 @@ typedef struct {
 } Shelf;
 
 void shelf_init(Shelf *s);
+int shelf_add(Shelf *s, int id, const char *title, const char *author,
+              const char *genre);
 
 #endif

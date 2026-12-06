@@ -25,10 +25,10 @@ int shelf_add(Shelf *s, int id, const char *title, const char *author,
     }
     s->books = tmp;
     s->capacity = new_capacity;
-    if (book_init(&s->books[s->count], id, title, author, genre) != 0) {
-      return -1;
-    }
-    s->count++;
   }
+  if (book_init(&s->books[s->count], id, title, author, genre) != 0) {
+    return -1;
+  }
+  s->count++;
   return 0;
 }
