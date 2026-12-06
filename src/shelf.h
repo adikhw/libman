@@ -1,0 +1,15 @@
+#ifndef SHELF_H
+#define SHELF_H
+
+#include "book.h"
+#include <stddef.h>
+
+typedef struct {
+  Book *books;
+  size_t count;
+  size_t capacity;
+} Shelf;
+
+void shelf_init(Shelf *s);
+
+#endif
