@@ -12,5 +12,7 @@ typedef struct {
 
 int book_init(Book *b, int id, const char *title, const char *author,
               const char *genre);
+void book_free(Book *b);
+void book_print(const Book *b);
 
 #endif

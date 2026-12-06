@@ -29,6 +29,7 @@ void book_free(Book *b) {
   b->genre = NULL;
 }
 
-void book_print(Book *b) {
-  printf("id: %d, title: %s, author: %s, genre: %s\n", b->id, b->title, b->author, b->genre);
+void book_print(const Book *b) {
+  printf("id: %d, title: %s, author: %s, genre: %s\n", b->id, b->title,
+         b->author, b->genre);
 }
