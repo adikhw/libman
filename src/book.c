@@ -1,0 +1,20 @@
+#include "book.h"
+#include <stdlib.h>
+#include <string.h>
+
+int book_init(Book *b, int id, const char *title, const char *author,
+              const char *genre) {
+  b->id = id;
+  b->title = strdup(title);
+  b->author = strdup(author);
+  b->genre = strdup(genre);
+
+  if (b->title == NULL || b->author == NULL || b->genre == NULL) {
+    free(b->title);
+    free(b->author);
+    free(b->genre);
+
+    return -1;
+  }
+  return 0;
+}
