@@ -1,0 +1,11 @@
+shelf,id,title,author,genre
+1,1,Dune,Frank Herbert,SciFi
+1,2,Neuromancer,William Gibson,SciFi
+1,3,Foundation,Isaac Asimov,SciFi
+2,4,The Hobbit,J.R.R. Tolkien,Fantasy
+2,5,The Name of the Wind,Patrick Rothfuss,Fantasy
+2,6,Mistborn,Brandon Sanderson,Fantasy
+3,7,Emma,Jane Austen,Romance
+3,8,Pride and Prejudice,Jane Austen,Romance
+4,9,The Hound of the Baskervilles,Arthur Conan Doyle,Mystery
+4,10,And Then There Were None,Agatha Christie,Mystery
