@@ -5,6 +5,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#define DATA_PATH "library.csv"
+
 static int read_line(char *buffer, size_t size) {
   if (fgets(buffer, (int)size, stdin) == NULL) {
     return -1;
@@ -116,6 +118,9 @@ static void handle_search(const Library *lib) {
 int main(void) {
   Library lib;
   library_init(&lib);
+  if (storage_load(&lib, DATA_PATH) != 0) {
+    printf("Peringatan: gagal memuat %s\n", DATA_PATH);
+  }
 
   int running = 1;
   while (running) {
@@ -145,6 +150,10 @@ int main(void) {
       printf("Pilihan tidak valid\n");
       break;
     }
+  }
+
+  if (storage_save(&lib, DATA_PATH) != 0) {
+    printf("Peringatan: gagal menyimpan %s\n", DATA_PATH);
   }
 
   library_free(&lib);
