@@ -1,4 +1,5 @@
 #include "book.h"
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -26,4 +27,8 @@ void book_free(Book *b) {
   b->author = NULL;
   free(b->genre);
   b->genre = NULL;
+}
+
+void book_print(Book *b) {
+  printf("id: %d, title: %s, author: %s, genre: %s\n", b->id, b->title, b->author, b->genre);
 }
