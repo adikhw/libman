@@ -1,6 +1,9 @@
+#define _GNU_SOURCE
 #include "shelf.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <strings.h>
 
 void shelf_init(Shelf *s) {
 
@@ -32,6 +35,87 @@ int shelf_add(Shelf *s, int id, const char *title, const char *author,
   }
   s->count++;
   return 0;
+}
+
+static int find_index(const Shelf *s, int id) {
+  for (size_t i = 0; i < s->count; i++) {
+    if (s->books[i].id == id) {
+      return (int)i;
+    }
+  }
+  return -1;
+}
+
+int shelf_remove(Shelf *s, int id) {
+  int index = find_index(s, id);
+  if (index == -1) {
+    return -1;
+  }
+  book_free(&s->books[index]);
+  memmove(&s->books[index], &s->books[index + 1],
+          (s->count - (size_t)index - 1) * sizeof(Book));
+  s->count--;
+  return 0;
+}
+
+Book *shelf_find_by_id(const Shelf *s, int id) {
+  int index = find_index(s, id);
+  if (index == -1) {
+    return NULL;
+  }
+  return (Book *)&s->books[index];
+}
+
+Book **shelf_search_title(const Shelf *s, const char *keyword,
+                          size_t *out_count) {
+  *out_count = 0;
+  if (s->count == 0) {
+    return NULL;
+  }
+
+  Book **result = malloc(s->count * sizeof(Book *));
+  if (result == NULL) {
+    return NULL;
+  }
+
+  for (size_t i = 0; i < s->count; i++) {
+    if (strcasestr(s->books[i].title, keyword) != NULL) {
+      result[*out_count] = (Book *)&s->books[i];
+      (*out_count)++;
+    }
+  }
+
+  if (*out_count == 0) {
+    free(result);
+    return NULL;
+  }
+  return result;
+}
+
+Book **shelf_search_genre(const Shelf *s, const char *genre,
+                          size_t *out_count) {
+  *out_count = 0;
+  if (s->count == 0) {
+    return NULL;
+  }
+
+  Book **result = malloc(s->count * sizeof(Book *));
+  if (result == NULL) {
+    return NULL;
+  }
+
+  for (size_t i = 0; i < s->count; i++) {
+    if (strcasecmp(s->books[i].genre, genre) == 0) {
+      result[*out_count] = (Book *)&s->books[i];
+      (*out_count)++;
+    }
+  }
+
+  if (*out_count == 0) {
+    free(result);
+    return NULL;
+  }
+  return result;
 }
 
 void shelf_print(const Shelf *s) {
