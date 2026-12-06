@@ -21,7 +21,7 @@ int shelf_add(Shelf *s, int id, const char *title, const char *author,
 
     Book *tmp = realloc(s->books, new_capacity * sizeof(Book));
     if (tmp == NULL) {
-      return 1;
+      return -1;
     }
     s->books = tmp;
     s->capacity = new_capacity;
