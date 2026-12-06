@@ -18,3 +18,12 @@ int book_init(Book *b, int id, const char *title, const char *author,
   }
   return 0;
 }
+
+void book_free(Book *b) {
+  free(b->title);
+  b->title = NULL;
+  free(b->author);
+  b->author = NULL;
+  free(b->genre);
+  b->genre = NULL;
+}
