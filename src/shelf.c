@@ -1,4 +1,5 @@
 #include "shelf.h"
+#include <stdio.h>
 #include <stdlib.h>
 
 void shelf_init(Shelf *s) {
@@ -31,4 +32,24 @@ int shelf_add(Shelf *s, int id, const char *title, const char *author,
   }
   s->count++;
   return 0;
+}
+
+void shelf_print(const Shelf *s) {
+  if (s->count == 0) {
+    printf("Lemari kosong\n");
+    return;
+  }
+  for (size_t i = 0; i < s->count; i++) {
+    book_print(&s->books[i]);
+  }
+}
+
+void shelf_free(Shelf *s) {
+  for (size_t i = 0; i < s->count; i++) {
+    book_free(&s->books[i]);
+  }
+  free(s->books);
+  s->books = NULL;
+  s->count = 0;
+  s->capacity = 0;
 }
